@@ -50,22 +50,22 @@ def index(request):
 
     fig_left = go.Figure()
     fig_left.add_trace(
-                go.Scatter(x=data['Date'], y=data['AAPL']['Adj Close'], name="AAPL")
+                go.Scatter(x=data['Date'], y=data['AAPL']['Close'], name="AAPL")
             )
     fig_left.add_trace(
-                go.Scatter(x=data['Date'], y=data['AMZN']['Adj Close'], name="AMZN")
+                go.Scatter(x=data['Date'], y=data['AMZN']['Close'], name="AMZN")
             )
     fig_left.add_trace(
-                go.Scatter(x=data['Date'], y=data['QCOM']['Adj Close'], name="QCOM")
+                go.Scatter(x=data['Date'], y=data['QCOM']['Close'], name="QCOM")
             )
     fig_left.add_trace(
-                go.Scatter(x=data['Date'], y=data['META']['Adj Close'], name="META")
+                go.Scatter(x=data['Date'], y=data['META']['Close'], name="META")
             )
     fig_left.add_trace(
-                go.Scatter(x=data['Date'], y=data['NVDA']['Adj Close'], name="NVDA")
+                go.Scatter(x=data['Date'], y=data['NVDA']['Close'], name="NVDA")
             )
     fig_left.add_trace(
-                go.Scatter(x=data['Date'], y=data['JPM']['Adj Close'], name="JPM")
+                go.Scatter(x=data['Date'], y=data['JPM']['Close'], name="JPM")
             )
     fig_left.update_layout(paper_bgcolor="#14151b", plot_bgcolor="#14151b", font_color="white")
 
@@ -74,23 +74,32 @@ def index(request):
 
     # ================================================ To show recent stocks ==============================================
     
-    df1 = yf.download(tickers = 'AAPL', period='1d', interval='1d')
-    df2 = yf.download(tickers = 'AMZN', period='1d', interval='1d')
-    df3 = yf.download(tickers = 'GOOGL', period='1d', interval='1d')
-    df4 = yf.download(tickers = 'UBER', period='1d', interval='1d')
-    df5 = yf.download(tickers = 'TSLA', period='1d', interval='1d')
-    df6 = yf.download(tickers = 'TWTR', period='1d', interval='1d')
+    tickers = ['AAPL', 'AMZN', 'GOOGL', 'UBER', 'TSLA', 'TWTR']
+    dfs = []
+    for ticker_symbol in tickers:
+        df_temp = yf.download(tickers=ticker_symbol, period='1d', interval='1d')
+        
+        # Flatten MultiIndex columns if present
+        if isinstance(df_temp.columns, pd.MultiIndex):
+            df_temp.columns = df_temp.columns.get_level_values(0)
+            
+        # Ensure 'Adj Close' exists
+        if 'Adj Close' not in df_temp.columns and 'Close' in df_temp.columns:
+             df_temp['Adj Close'] = df_temp['Close']
 
-    df1.insert(0, "Ticker", "AAPL")
-    df2.insert(0, "Ticker", "AMZN")
-    df3.insert(0, "Ticker", "GOOGL")
-    df4.insert(0, "Ticker", "UBER")
-    df5.insert(0, "Ticker", "TSLA")
-    df6.insert(0, "Ticker", "TWTR")
+        df_temp.insert(0, "Ticker", ticker_symbol)
+        dfs.append(df_temp)
 
-    df = pd.concat([df1, df2, df3, df4, df5, df6], axis=0)
+    df = pd.concat(dfs, axis=0)
     df.reset_index(level=0, inplace=True)
+    
+    # Ensure we have the correct columns before renaming
+    # We expect: Date, Ticker, Open, High, Low, Close, Adj Close, Volume
+    expected_cols = ['Date', 'Ticker', 'Open', 'High', 'Low', 'Close', 'Adj Close', 'Volume']
+    
+    # Rename columns to match expected format (Adj Close -> Adj_Close)
     df.columns = ['Date', 'Ticker', 'Open', 'High', 'Low', 'Close', 'Adj_Close', 'Volume']
+    
     convert_dict = {'Date': object}
     df = df.astype(convert_dict)
     df.drop('Date', axis=1, inplace=True)
@@ -188,11 +197,11 @@ def predict(request, ticker_value, number_of_days):
         df_ml = yf.download(tickers = ticker_value, period='3mo', interval='1m')
 
     # Fetching ticker values from Yahoo Finance API 
-    df_ml = df_ml[['Adj Close']]
+    df_ml = df_ml[['Close']]
     forecast_out = int(number_of_days)
-    df_ml['Prediction'] = df_ml[['Adj Close']].shift(-forecast_out)
+    df_ml['Prediction'] = df_ml[['Close']].shift(-forecast_out)
     # Splitting data for Test and Train
-    X = np.array(df_ml.drop(['Prediction'],1))
+    X = np.array(df_ml.drop(['Prediction'], axis=1))
     X = preprocessing.scale(X)
     X_forecast = X[-forecast_out:]
     X = X[:-forecast_out]

@@ -10,12 +10,13 @@
     <meta content="" name="keywords">
     <meta content="" name="description">
 
-
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet"> 
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
     <!-- Icon Font Stylesheet -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
@@ -34,7 +35,8 @@
 <body>
     <div class="container-fluid position-relative d-flex p-0">
         <!-- Spinner Start -->
-        <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div id="spinner"
+            class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
             <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
                 <span class="sr-only">Loading...</span>
             </div>
@@ -46,12 +48,15 @@
         <div class="sidebar pe-4 pb-3">
             <nav class="navbar bg-secondary navbar-dark">
                 <a href="../../../" class="navbar-brand mx-4 mb-3">
-                    <h3 class="text-primary"><i class="fa fa-user-edit me-2"></i>Stocks</h3>
+                    <h3 class="text-primary"><i class="fa fa-chart-line me-2"></i>Stocks</h3>
                 </a>
                 <div class="d-flex align-items-center ms-4 mb-4">
                     <div class="position-relative">
-                        <img class="rounded-circle" src="{% static 'image/user.png' %}" alt="" style="width: 40px; height: 40px;">
-                        <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                        <img class="rounded-circle" src="{% static 'image/user.png' %}" alt=""
+                            style="width: 40px; height: 40px;">
+                        <div
+                            class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1">
+                        </div>
                     </div>
                     <div class="ms-3">
                         <h6 class="mb-0">Welcome</h6>
@@ -73,16 +78,17 @@
             <!-- Navbar Start -->
             <nav class="navbar navbar-expand bg-secondary navbar-dark sticky-top px-4 py-0">
                 <a href="../../../" class="navbar-brand d-flex d-lg-none me-4">
-                    <h2 class="text-primary mb-0"><i class="fa fa-user-edit"></i></h2>
+                    <h2 class="text-primary mb-0"><i class="fa fa-chart-line"></i></h2>
                 </a>
                 <a href="#" class="sidebar-toggler flex-shrink-0">
                     <i class="fa fa-bars"></i>
                 </a>
-                
+
                 <div class="navbar-nav align-items-center ms-auto">
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <img class="rounded-circle me-lg-2" src="{% static 'image/user.png' %}" alt="" style="width: 40px; height: 40px;">
+                            <img class="rounded-circle me-lg-2" src="{% static 'image/user.png' %}" alt=""
+                                style="width: 40px; height: 40px;">
                             <span class="d-none d-lg-inline-flex">Guest</span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end bg-secondary border-0 rounded-0 rounded-bottom m-0">
@@ -102,54 +108,59 @@
                     <div class="col-sm-12 col-xl-10">
                         <div class="bg-secondary text-center rounded p-4">
                             <div class="d-flex align-items-center justify-content-between mb-4">
-                                <h6 class="mb-0">Information</h6>
-                                <a href="https://finance.yahoo.com/quote/{{ticker_value}}?p={{ticker_value}}">Show More</a>
+                                <h6 class="mb-0">Stock Information</h6>
+                                <a href="https://finance.yahoo.com/quote/{{ticker_value}}?p={{ticker_value}}"
+                                    class="text-primary">Show More</a>
                             </div>
                             <div class="table-responsive">
                                 <table class="table text-start align-middle table-bordered table-hover mb-0">
                                     <tbody>
                                         <tr>
-                                            <td>Symbol</td>
+                                            <td class="fw-bold text-primary">Symbol</td>
                                             <td>{{Symbol}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Name</td>
+                                            <td class="fw-bold">Name</td>
                                             <td>{{Name}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Last Sale</td>
+                                            <td class="fw-bold">Last Sale</td>
                                             <td>{{Last_Sale}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Net Change</td>
-                                            <td>{{Net_Change}}</td>
+                                            <td class="fw-bold">Net Change</td>
+                                            <td
+                                                class="{% if '-' in Net_Change %}text-danger{% else %}text-success{% endif %}">
+                                                {{Net_Change}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Percent Change</td>
-                                            <td>{{Percent_Change}}</td>
+                                            <td class="fw-bold">Percent Change</td>
+                                            <td
+                                                class="{% if '-' in Percent_Change %}text-danger{% else %}text-success{% endif %}">
+                                                {{Percent_Change}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Market Capital</td>
+                                            <td class="fw-bold">Market Capital</td>
                                             <td>{{Market_Cap}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Country</td>
+                                            <td class="fw-bold">Country</td>
                                             <td>{{Country}}</td>
                                         </tr>
                                         <tr>
-                                            <td>IPO Year</td>
+                                            <td class="fw-bold">IPO Year</td>
                                             <td>{{IPO_Year}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Volume</td>
+                                            <td class="fw-bold">Volume</td>
                                             <td>{{Volume}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Sector</td>
+                                            <td class="fw-bold">Sector</td>
                                             <td>{{Sector}}</td>
                                         </tr>
                                         <tr>
-                                            <td>Industry</td>
+                                            <td class="fw-bold">Industry</td>
                                             <td>{{Industry}}</td>
                                         </tr>
                                     </tbody>
@@ -158,47 +169,46 @@
                         </div>
                     </div>
                     <div class="col-sm-12 col-xl-2">
-                        <div class="bg-secondary text-center rounded p-4">
-                            <div class="d-flex align-items-center justify-content-between mb-4">
-                                <h6 class="mb-0">Scan the QR Code</h6>
+                        <div
+                            class="bg-secondary text-center rounded p-4 h-100 d-flex flex-column align-items-center justify-content-center">
+                            <h6 class="mb-4">Scan QR Code</h6>
+                            <div class="bg-white p-2 rounded">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://stock-prediction-system.herokuapp.com/predict/{{ticker_value}}/{{number_of_days}}/"
+                                    alt="QR CODE" class="img-fluid">
                             </div>
-                            <!-- QR Code here -->
-                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://stock-prediction-system.herokuapp.com/predict/{{ticker_value}}/{{number_of_days}}/" alt="QR CODE">
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <div class="container-fluid pt-4 px-4">
                 <div class="row g-4">
                     <div class="col-sm-12 col-xl-6">
-                        <div class="bg-secondary text-center rounded p-4">
+                        <div class="bg-secondary text-center rounded p-4 h-100">
                             <div class="d-flex align-items-center justify-content-between mb-4">
-                                <h6 class="mb-0">Recent Stock price of {{ticker_value}}</h6>
-                                <a href="https://finance.yahoo.com/quote/{{ticker_value}}/chart?p={{ticker_value}}#">
+                                <h6 class="mb-0">Recent Price: {{ticker_value}}</h6>
+                                <a href="https://finance.yahoo.com/quote/{{ticker_value}}/chart?p={{ticker_value}}#"
+                                    class="text-primary">
                                     Show More
                                 </a>
                             </div>
                             {% block Left_Plot %}
-
-                                {% autoescape off %}
-                                    {{ plot_div }}
-                                {% endautoescape %}
-
+                            {% autoescape off %}
+                            {{ plot_div }}
+                            {% endautoescape %}
                             {% endblock Left_Plot %}
                         </div>
                     </div>
                     <div class="col-sm-12 col-xl-6">
-                        <div class="bg-secondary text-center rounded p-4">
+                        <div class="bg-secondary text-center rounded p-4 h-100">
                             <div class="d-flex align-items-center justify-content-between mb-4">
-                                <h6 class="mb-0">Predicted Stock price of {{ticker_value}} for next {{number_of_days}} days</h6>
+                                <h6 class="mb-0">Prediction (Next {{number_of_days}} Days)</h6>
+                                <span class="badge bg-primary">Confidence: {{confidence|floatformat:2}}</span>
                             </div>
                             {% block Right_Plot %}
-
-                                {% autoescape off %}
-                                    {{ plot_div_pred }}
-                                {% endautoescape %}
-
+                            {% autoescape off %}
+                            {{ plot_div_pred }}
+                            {% endautoescape %}
                             {% endblock Right_Plot %}
                         </div>
                     </div>
@@ -208,19 +218,19 @@
             <!-- End of Main Content -->
 
 
-             <!-- Footer -->
-       <div class="container-fluid pt-4 px-4">
-        <div class="bg-secondary rounded-top p-4">
-          <div class="row">
-            <div class="col-12 col-sm-6 text-center text-sm-start">
-              <a href="https://www.linkedin.com/in/vishal-lazrus-7924091b7/"
-                >Vishal Lazrus </a
-              >
+            <!-- Footer -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-secondary rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            <span class="text-muted">Final Year Project by </span>
+                            <a href="https://www.linkedin.com/in/Yashdeep&YashGoyal&Sahil-7924091b7/"
+                                class="text-primary">Yashdeep, Yash Goyal & Sahil</a>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-      <!-- Footer end -->
+            <!-- Footer end -->
         </div>
         <!-- Content End -->
 

@@ -1,0 +1,17 @@
+asgiref
+asttokens
+autopep8
+backcall
+black
+certifi
+charset-normalizer
+wcwidth
+whitenoise
+yfinance
+pyzmq
+django
+numpy
+pandas
+scikit-learn
+matplotlib
+requests
